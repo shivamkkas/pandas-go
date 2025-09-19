@@ -224,3 +224,52 @@ func (df *DataFrame) String() string {
 	}
 	return out
 }
+func (df *DataFrame) Describe() *DataFrame {
+	summaryCols := []string{"count", "mean", "std", "min", "median", "max", "sum"}
+	resultData := make(map[string]Series)
+
+	// Iterate over each column and compute its Series.Describe()
+	for _, col := range df.Columns {
+		s := df.Data[col]
+		desc := s.Describe()
+
+		// Create a slice of results for this column in the same order as summaryCols
+		colSummary := make([]any, len(summaryCols))
+		for i, stat := range summaryCols {
+			if val, ok := desc[stat]; ok {
+				colSummary[i] = val
+			} else {
+				colSummary[i] = nil // for non-numeric columns
+			}
+		}
+
+		resultData[col] = Series{
+			Name:     col,
+			Data:     colSummary,
+			DataType: Float,
+		}
+	}
+
+	return &DataFrame{
+		Columns: df.Columns,
+		Data:    resultData,
+		Index:   toAnySlice(summaryCols), // row index = ["count", "mean", ...]
+	}
+}
+
+// helper to convert []string to []any
+func toAnySlice(strs []string) []any {
+	out := make([]any, len(strs))
+	for i, s := range strs {
+		out[i] = s
+	}
+	return out
+}
+
+// func (df *DataFrame) Column(name string) (Column, error) {
+// 	i, ok := df.colmap[name]
+// 	if !ok {
+// 		return nil, errors.New("no such column")
+// 	}
+// 	return df.cols[i], nil
+// }

@@ -121,3 +121,12 @@ func mean(vals []float64) float64 {
 	}
 	return sum(vals) / float64(len(vals))
 }
+func numericValues(data []any) []float64 {
+	vals := []float64{}
+	for _, v := range data {
+		if f, ok := toFloat64(v); ok {
+			vals = append(vals, f)
+		}
+	}
+	return vals
+}

@@ -2,55 +2,42 @@ package main
 
 import (
 	"fmt"
-	"pandas/pkg/io"
+	"pandas/pkg/series"
 )
 
 func main() {
-	// Read CSV file
-	df, err := io.ReadCSV("test.csv")
+	// Create a Series from integers
+	intData := []int64{1, 2, 3, 4, 5}
+	s1, err := series.NewSeries(intData, series.WithName("numbers"))
 	if err != nil {
 		panic(err)
 	}
 
-	// Show basic info
-	rows, cols := df.Shape()
-	fmt.Printf("DataFrame shape: %d rows, %d columns\n", rows, cols)
+	fmt.Println("Integer Series:")
+	fmt.Println(s1)
+	fmt.Println()
 
-	// Get descriptive statistics
-	// desc := df.Describe()
-	fmt.Println(df.Head())
+	// Create a Series from strings
+	stringData := []string{"apple", "banana", "cherry", "date"}
+	s2, err := series.NewSeries(stringData, series.WithName("fruits"))
+	if err != nil {
+		panic(err)
+	}
 
-	// Filter data
-	// filtered := df.Filter(map[string]interface{}{
-	// 	"age": func(x interface{}) bool { return x.(int) > 30 },
-	// })
+	fmt.Println("String Series:")
+	fmt.Println(s2)
+	fmt.Println()
 
-	// // Group by and aggregate
-	// grouped := df.GroupBy([]string{"department"})
-	// result := grouped.Aggregate(map[string]string{
-	// 	"salary": "mean",
-	// 	"age":    "max",
-	// })
+	// Access elements
+	fmt.Printf("First element of s1: %v\n", s1.Get(0))
+	fmt.Printf("Element at index 2 of s2: %v\n", s2.Loc(2))
+	fmt.Println()
+
+	// Slice operations
+	fmt.Println("First 3 elements of s1:")
+	fmt.Println(s1.Head(3))
+	fmt.Println()
+
+	fmt.Println("Last 2 elements of s2:")
+	fmt.Println(s2.Tail(2))
 }
-
-// func main() {
-// 	// Construct from rows
-// 	df1 := core.NewDataFrame(
-// 		[]string{"Name", "Age", "Score"},
-// 		[][]any{
-// 			{"Alice", 25, 80.5},
-// 			{"Bob", 30, 90.2},
-// 		},
-// 	)
-// 	fmt.Println("DataFrame from rows:")
-// 	fmt.Println(df1)
-
-// 	// Construct from map
-// 	df2 := core.NewDataFrameFromMap(map[string]any{
-// 		"Name":  []any{"Alice", "Bob"},
-// 		"Age":   []any{25, 30},
-// 		"Score": []any{80.5, 90.2},
-// 	})
-// 	fmt.Println("DataFrame from map:")
-// 	fmt.Println(df2)
-// }

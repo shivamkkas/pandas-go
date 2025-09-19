@@ -3,7 +3,7 @@ package transform
 import "pandas/pkg/core"
 
 // Filter applies conditions to DataFrame
-func Filter(df *core.DataFrame, conditions map[string]interface{}) *core.DataFrame {
+func Filter(df *core.DataFrame, conditions map[string]any) *core.DataFrame {
 	filtered := &core.DataFrame{}
 	// Implementation
 	return filtered
